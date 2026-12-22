@@ -1,20 +1,20 @@
 {% set name = "starfile" %}
-{% set version = "0.5.2" %}
+{% set version = "0.7.0" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/starfile-{{ version }}.tar.gz
-  sha256: f65ad12bad6b64b40bd101bf0aeb4c6ed2342e8f6e10473ac68a3dfe7a236ed4
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/starfile-{{ version }}.tar.gz
+  sha256: f357f8302bd3c5450778308b906a22aa79f83b22456e2db8a35e57c605b1f4ce
 
 build:
   entry_points:
     - starfile = starfile.__main__:cli
   noarch: python
   script: {{ PYTHON }} -m pip install . -vv
-  number: 1
+  number: 0
 
 requirements:
   host:
